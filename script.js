@@ -7,10 +7,9 @@ function addAmount(descriptions,Amount){
     const formattedDate = today.toLocaleDateString(); 
 
     tr.innerHTML = `
-    <tbody class
     <td class="py-2 px-2">${formattedDate}</td>
             <td class="py-2 px-2">${descriptions}</td>
-            <td class="py-2 px-2 t font-medium ${Amount>0 ? 'text-green-500'  : 'text-red-500'}">${Amount}</td>
+            <td class="py-2 px-2 font-medium ${Amount>0 ? 'text-green-500'  : 'text-red-500'}">${Amount}</td>
             <td class="text-center">
         <button class="delete-btn p-2 rounded-full hover:bg-gray-100 transition">
                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" class="w-5 h-5">
