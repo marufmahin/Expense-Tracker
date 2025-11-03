@@ -25,9 +25,9 @@ function addAmount(descriptions,Amount){
     deleteBtn.addEventListener('click', function(){
         
 
-       let Income = parseInt(document.getElementById('income').innerText);
-       let Expense = parseInt(document.getElementById('expense').innerText);
-       let Total = parseInt(document.getElementById('total').innerText);
+       let Income = parseFloat(document.getElementById('income').innerText);
+       let Expense = parseFloat(document.getElementById('expense').innerText);
+       let Total = parseFloat(document.getElementById('total').innerText);
 
         if(Amount > 0){
             Income = Income - Amount;
@@ -37,9 +37,9 @@ function addAmount(descriptions,Amount){
             Expense = Expense - Math.abs(Amount);
             Total = Total - Amount;
         }
-        document.getElementById('income').innerText = Income;
-        document.getElementById('expense').innerText = Expense;
-        document.getElementById('total').innerText = Total;
+        document.getElementById('income').innerText = Income.toFixed(2);
+        document.getElementById('expense').innerText = Expense.toFixed(2);
+        document.getElementById('total').innerText = Total.toFixed(2);
         tr.remove();
         
     });
@@ -52,12 +52,12 @@ document.getElementById('button')
     e.preventDefault();
 
     const descriptions =  document.getElementById('description').value
-    const Amount = parseInt(document.getElementById('amount').value)
+    const Amount = parseFloat(document.getElementById('amount').value)
 
 
-    const Income = parseInt(document.getElementById('income').innerHTML)
-    const Expense = parseInt(document.getElementById('expense').innerHTML)
-    const Total = parseInt(document.getElementById('total').innerHTML)
+    const Income = parseFloat(document.getElementById('income').innerHTML)
+    const Expense = parseFloat(document.getElementById('expense').innerHTML)
+    const Total = parseFloat(document.getElementById('total').innerHTML)
 
 
     if(descriptions === "" || isNaN(Amount)){
@@ -67,20 +67,20 @@ document.getElementById('button')
 
     else if(Amount > 0){
         const totalIncome = Amount + Income;
-       document.getElementById('income').innerText = totalIncome;
+       document.getElementById('income').innerText = totalIncome.toFixed(2);
 
        const totalBalance = Amount + Total;
-       document.getElementById('total').innerText = totalBalance;
+       document.getElementById('total').innerText = totalBalance.toFixed(2);
 
     }
 
    else if(Amount < 0){
 
       const totalExpense = Math.abs(Amount) + Expense;
-       document.getElementById('expense').innerText = totalExpense;
+       document.getElementById('expense').innerText = totalExpense.toFixed(2);
 
        const totalBalance = Amount + Total;
-       document.getElementById('total').innerText = totalBalance;
+       document.getElementById('total').innerText = totalBalance.toFixed(2);
 
        
     }
